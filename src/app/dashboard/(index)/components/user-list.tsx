@@ -14,9 +14,20 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import CommentsDataTable from "./data-table";
+import { getAllUsers } from "@/lib/api/user-requests";
+import React from "react";
 
-export default function UserList() {
+export default  function UserList() {
   const router = useRouter();
+  const [users, setUsers] = React.useState<any[]>([]);
+
+  React.useEffect(() => {
+    const fetchUsers = async () => {
+      const users = await getAllUsers();
+      setUsers(users);
+    };
+    fetchUsers();
+  }, []);
 
   return (
     <Card className="gap-10 p-[30px]">
@@ -52,46 +63,12 @@ export default function UserList() {
         </Button>
       </div>
       <CommentsDataTable
-        data={[
-          {
-            id: 1,
-            fullName: "Jane Cooper",
-            email: "jane.cooper@example.com",
-            avatarUrl: "https://i.pravatar.cc/100?img=1",
-            role: "admin",
-            isActive: true,
-            createdAt: new Date().toISOString(),
-            children: [
-              {
-                id: 11,
-                fullName: "Robert Fox",
-                email: "robert.fox@example.com",
-                avatarUrl: "https://i.pravatar.cc/100?img=11",
-                role: "manager",
-                isActive: true,
-                createdAt: new Date().toISOString(),
-              },
-              {
-                id: 12,
-                fullName: "Jacob Jones",
-                email: "jacob.jones@example.com",
-                avatarUrl: "https://i.pravatar.cc/100?img=12",
-                role: "staff",
-                isActive: false,
-                createdAt: new Date().toISOString(),
-              },
-            ],
-          },
-          {
-            id: 2,
-            fullName: "Cody Fisher",
-            email: "cody.fisher@example.com",
-            avatarUrl: "https://i.pravatar.cc/100?img=2",
-            role: "manager",
-            isActive: true,
-            createdAt: new Date().toISOString(),
-          },
-        ]}
+        data={users.map((user) => ({
+          ...user,
+                avatarUrl: "https://i.pravatar.cc/100?img=1",
+                alt:(user.firstName + " " + user.lastName) || user.email,
+          
+        }))}
         pagination={{
           page: 1,
           totalPages: 1,

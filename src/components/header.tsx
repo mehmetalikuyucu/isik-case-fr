@@ -22,6 +22,7 @@ import {
   SunIcon,
 } from "lucide-react";
 import { useSidebar } from "./ui/sidebar";
+import { logout } from "@/lib/api/auth-requests";
 
 export default function Header() {
   const { toggleSidebar } = useSidebar();
@@ -78,7 +79,7 @@ export default function Header() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)]">
-          <DropdownMenuItem>
+          <DropdownMenuItem onClick={()=>logout()}>
             <LogOutIcon className="size-5" />
             Logout
           </DropdownMenuItem>
